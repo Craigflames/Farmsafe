@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmSafe Mobile</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #0f341c;
+            background: #e5efe8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #d8e8de 0%, #edf6f0 100%);
+        }
+
+        .app {
+            width: min(100%, 420px);
+            margin: 24px;
+            padding: 24px;
+            border-radius: 24px;
+            background: #ffffff;
+            box-shadow: 0 24px 60px rgba(15, 52, 28, 0.14);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.9rem;
+            letter-spacing: -0.04em;
+        }
+
+        p {
+            margin: 0 0 20px;
+            color: #4c6754;
+            line-height: 1.6;
+        }
+
+        .card {
+            margin-bottom: 18px;
+            padding: 18px;
+            border-radius: 18px;
+            background: #f2f8f4;
+            border: 1px solid #c8d9cf;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            color: #245234;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+            border: 1px solid #b8d0bf;
+            background: #fff;
+            font-size: 1rem;
+            color: #0f341c;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 4px;
+            border: none;
+            border-radius: 14px;
+            background: #1f6b32;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #d5e6db;
+            color: #1f6b32;
+        }
+
+        button+button {
+            margin-top: 10px;
+        }
+
+        #status {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #244d31;
+        }
+
+        .error {
+            color: #b32424;
+        }
+
+        .success {
+            color: #176f2d;
+        }
+
+        .inline-grid {
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 10px;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            border: 1px solid #b8d0bf;
+            background: #e7f1ea;
+            color: #245234;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background: #1f6b32;
+            color: #fff;
+            border-color: #1f6b32;
+        }
+
+        .hint {
+            margin-top: -6px;
+            margin-bottom: 12px;
+            color: #4c6754;
+            font-size: 0.85rem;
+        }
+
+        .preview-box {
+            background: #eaf4ee;
+            border: 1px solid #c8d9cf;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 10px 0 12px;
+        }
+
+        .preview-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1f6b32;
+            margin-bottom: 6px;
+        }
+
+        .preview-url {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            color: #1b4630;
+            word-break: break-all;
+            margin-bottom: 8px;
+        }
+
+        .note {
+            color: #4c6754;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin: 8px 0 2px;
+        }
+
+        .row-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row-buttons button {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <h1>FarmSafe Mobile</h1>
+        <p>Register, login, and send a location alert from your phone.</p>
+
+        <div class="card" id="auth-card">
+            <div>
+                <label for="reg-username">Username</label>
+                <input id="reg-username" placeholder="username" />
+                <label for="reg-password">Password</label>
+                <input id="reg-password" type="password" placeholder="password" />
+                <label for="reg-phone">Phone</label>
+                <input id="reg-phone" placeholder="+1234567890" />
+                <label for="reg-email">Email</label>
+                <input id="reg-email" type="email" placeholder="you@example.com" />
+                <button id="register-btn">Register</button>
+            </div>
+
+            <hr style="margin: 18px 0; border: none; border-top: 1px solid #c8d9cf;" />
+
+            <div>
+                <label for="login-username">Username</label>
+                <input id="login-username" placeholder="username" />
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" placeholder="password" />
+                <button id="login-btn">Login</button>
+            </div>
+        </div>
+
+        <div class="card hidden" id="alert-card">
+            <h2>Send Alert</h2>
+            <label for="lat">Latitude</label>
+            <input id="lat" placeholder="-37.8136" />
+            <label for="lng">Longitude</label>
+            <input id="lng" placeholder="144.9631" />
+            <button id="geolocate-btn" class="secondary">Use Current Location</button>
+            <button id="alert-btn">Send Alert</button>
+        </div>
+
+        <div class="card hidden" id="cctv-card">
+            <h2>CCTV Test</h2>
+
+            <label for="camera-brand">Camera Brand</label>
+            <select id="camera-brand"
+                style="width:100%;padding:12px 14px;margin-bottom:14px;border-radius:14px;border:1px solid #b8d0bf;background:#fff;font-size:1rem;color:#0f341c;">
+                <option>Hikvision</option>
+                <option>Dahua</option>
+                <option>Reolink</option>
+                <option>Amcrest</option>
+                <option>Axis</option>
+                <option>Uniview</option>
+                <option>Hanwha</option>
+                <option>TP-Link Tapo</option>
+                <option>TP-Link Vigi</option>
+                <option>Custom</option>
+            </select>
+
+            <div class="inline-grid">
+                <div>
+                    <label for="camera-host">IP / Host</label>
+                    <input id="camera-host" placeholder="192.168.1.100" />
+                </div>
+                <div>
+                    <label for="camera-port">Port</label>
+                    <input id="camera-port" placeholder="554" value="554" />
+                </div>
+            </div>
+
+            <div class="inline-grid">
+                <div>
+                    <label for="camera-user">Username</label>
+                    <input id="camera-user" placeholder="admin" value="admin" />
+                </div>
+                <div>
+                    <label for="camera-pass">Password</label>
+                    <input id="camera-pass" type="password" placeholder="password" />
+                </div>
+            </div>
+
+            <label>Stream Option</label>
+            <div class="chip-row">
+                <button id="chip-sub" class="chip active" type="button">Sub Stream</button>
+                <button id="chip-main" class="chip" type="button">Main Stream</button>
+            </div>
+
+            <div class="hint">RTSP link is generated automatically from brand + credentials.</div>
+
+            <div class="preview-box">
+                <div class="preview-title">Generated RTSP Preview</div>
+                <div id="rtsp-preview" class="preview-url">Fill in camera details to generate preview.</div>
+                <div class="row-buttons">
+                    <button id="copy-rtsp-btn" class="secondary" type="button">Copy RTSP</button>
+                    <button id="use-rtsp-btn" class="secondary" type="button">Use As Stream URL</button>
+                </div>
+            </div>
+
+            <div class="note">Browsers do not natively play RTSP. Use this preview to validate and copy your link for
+                mobile app/VLC.</div>
+        </div>
+
+        <div class="card" id="status"></div>
+    </div>
+
+    <script>
+        const apiUrl = window.location.origin;
+        const tokenKey = 'farmsafe_token';
+
+        const statusEl = document.getElementById('status');
+        const alertCard = document.getElementById('alert-card');
+        const cctvCard = document.getElementById('cctv-card');
+
+        const CAMERA_PATHS = {
+            'Hikvision': { sub: '/Streaming/Channels/102', main: '/Streaming/Channels/101' },
+            'Dahua': { sub: '/cam/realmonitor?channel=1&subtype=1', main: '/cam/realmonitor?channel=1&subtype=0' },
+            'Reolink': { sub: '/h264Preview_01_sub', main: '/h264Preview_01_main' },
+            'Amcrest': { sub: '/cam/realmonitor?channel=1&subtype=1', main: '/cam/realmonitor?channel=1&subtype=0' },
+            'Axis': { sub: '/axis-media/media.amp', main: '/axis-media/media.amp' },
+            'Uniview': { sub: '/media/video2', main: '/media/video1' },
+            'Hanwha': { sub: '/profile2/media.smp', main: '/profile1/media.smp' },
+            'TP-Link Tapo': { sub: '/stream2', main: '/stream1' },
+            'TP-Link Vigi': { sub: '/stream2', main: '/stream1' },
+            'Custom': { sub: '/stream2', main: '/stream1' },
+        };
+
+        let selectedStreamOption = 'sub';
+
+        const setStatus = (message, isError = false) => {
+            statusEl.textContent = message;
+            statusEl.className = isError ? 'error' : 'success';
+        };
+
+        const getToken = () => localStorage.getItem(tokenKey);
+        const saveToken = (token) => localStorage.setItem(tokenKey, token);
+        const clearToken = () => localStorage.removeItem(tokenKey);
+
+        const request = async (path, options = {}) => {
+            const headers = options.headers || {};
+            headers['Content-Type'] = 'application/json';
+            const token = getToken();
+            if (token) headers['Authorization'] = token;
+
+            const response = await fetch(`${apiUrl}${path}`, {
+                ...options,
+                headers,
+            });
+            const body = await response.json().catch(() => ({}));
+            return { ok: response.ok, status: response.status, body };
+        };
+
+        const showAlertCard = (show) => {
+            alertCard.classList.toggle('hidden', !show);
+            cctvCard.classList.toggle('hidden', !show);
+        };
+
+        const getPreviewParts = () => {
+            const brand = document.getElementById('camera-brand').value;
+            const host = (document.getElementById('camera-host').value || '').trim().replace(/^rtsp:\/\//i, '').replace(/\/$/, '');
+            const port = (document.getElementById('camera-port').value || '').trim() || '554';
+            const user = (document.getElementById('camera-user').value || '').trim();
+            const pass = (document.getElementById('camera-pass').value || '').trim();
+            const path = (CAMERA_PATHS[brand] || CAMERA_PATHS.Custom)[selectedStreamOption];
+
+            if (!host || !user) {
+                return null;
+            }
+
+            const realPass = pass || '<password>';
+            const encodedUser = encodeURIComponent(user);
+            const encodedPass = encodeURIComponent(realPass);
+            const rawUrl = `rtsp://${encodedUser}:${encodedPass}@${host}:${port}${path}`;
+            const maskedUrl = `rtsp://${user}:${pass ? '******' : '<password>'}@${host}:${port}${path}`;
+            return { rawUrl, maskedUrl, brand };
+        };
+
+        const refreshPreview = () => {
+            const el = document.getElementById('rtsp-preview');
+            const preview = getPreviewParts();
+            if (!preview) {
+                el.textContent = 'Fill in camera details to generate preview.';
+                return;
+            }
+            const streamLabel = selectedStreamOption === 'main' ? 'Main Stream' : 'Sub Stream';
+            el.textContent = `${preview.maskedUrl}  |  Brand: ${preview.brand}  |  Stream: ${streamLabel}`;
+        };
+
+        const setStreamOption = (option) => {
+            selectedStreamOption = option;
+            document.getElementById('chip-sub').classList.toggle('active', option === 'sub');
+            document.getElementById('chip-main').classList.toggle('active', option === 'main');
+            refreshPreview();
+        };
+
+        document.getElementById('register-btn').addEventListener('click', async () => {
+            const data = {
+                username: document.getElementById('reg-username').value.trim(),
+                password: document.getElementById('reg-password').value,
+                phone: document.getElementById('reg-phone').value.trim(),
+                email: document.getElementById('reg-email').value.trim(),
+            };
+
+            const result = await request('/register', {
+                method: 'POST',
+                body: JSON.stringify(data),
+            });
+
+            if (!result.ok) {
+                setStatus(result.body.error || 'Registration failed', true);
+                return;
+            }
+
+            setStatus('User created. You can now log in.');
+        });
+
+        document.getElementById('login-btn').addEventListener('click', async () => {
+            const data = {
+                username: document.getElementById('login-username').value.trim(),
+                password: document.getElementById('login-password').value,
+            };
+
+            const result = await request('/login', {
+                method: 'POST',
+                body: JSON.stringify(data),
+            });
+
+            if (!result.ok) {
+                setStatus(result.body.error || 'Login failed', true);
+                return;
+            }
+
+            saveToken(result.body.token);
+            setStatus('Logged in successfully. You can send alerts now.');
+            showAlertCard(true);
+        });
+
+        document.getElementById('alert-btn').addEventListener('click', async () => {
+            const data = {
+                lat: parseFloat(document.getElementById('lat').value.trim()),
+                lng: parseFloat(document.getElementById('lng').value.trim()),
+            };
+
+            if (Number.isNaN(data.lat) || Number.isNaN(data.lng)) {
+                setStatus('Enter valid latitude and longitude.', true);
+                return;
+            }
+
+            const result = await request('/alert', {
+                method: 'POST',
+                body: JSON.stringify(data),
+            });
+
+            if (!result.ok) {
+                setStatus(result.body.error || 'Alert failed to send', true);
+                if (result.status === 401) clearToken();
+                return;
+            }
+
+            setStatus('Alert sent successfully.');
+        });
+
+        document.getElementById('geolocate-btn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                setStatus('Geolocation is not supported by your device.', true);
+                return;
+            }
+
+            const onSuccess = (position) => {
+                document.getElementById('lat').value = position.coords.latitude.toFixed(6);
+                document.getElementById('lng').value = position.coords.longitude.toFixed(6);
+                setStatus('Location captured. Ready to send alert.');
+            };
+
+            const onError = (error) => {
+                const fallbackMsg = 'Enter latitude and longitude manually, then tap Send Alert.';
+                if (error && error.code === error.PERMISSION_DENIED) {
+                    setStatus(
+                        'Location permission was denied. Allow location access in browser site settings and try again. ' + fallbackMsg,
+                        true
+                    );
+                    return;
+                }
+
+                if (error && error.code === error.POSITION_UNAVAILABLE) {
+                    setStatus('Location is unavailable on this device/network. ' + fallbackMsg, true);
+                    return;
+                }
+
+                if (error && error.code === error.TIMEOUT) {
+                    setStatus('Location request timed out. Try again in an open area with better GPS signal. ' + fallbackMsg, true);
+                    return;
+                }
+
+                setStatus('Could not capture location. ' + fallbackMsg, true);
+            };
+
+            navigator.geolocation.getCurrentPosition(onSuccess, onError, {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 10000,
+            });
+        });
+
+        if (getToken()) {
+            showAlertCard(true);
+            setStatus('Session restored. You can send an alert now.');
+        }
+
+        ['camera-brand', 'camera-host', 'camera-port', 'camera-user', 'camera-pass'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', refreshPreview);
+        });
+
+        document.getElementById('chip-sub').addEventListener('click', () => setStreamOption('sub'));
+        document.getElementById('chip-main').addEventListener('click', () => setStreamOption('main'));
+
+        document.getElementById('copy-rtsp-btn').addEventListener('click', async () => {
+            const preview = getPreviewParts();
+            if (!preview) {
+                setStatus('Fill in camera details first.', true);
+                return;
+            }
+            await navigator.clipboard.writeText(preview.rawUrl);
+            setStatus('RTSP URL copied to clipboard.');
+        });
+
+        document.getElementById('use-rtsp-btn').addEventListener('click', () => {
+            const preview = getPreviewParts();
+            if (!preview) {
+                setStatus('Fill in camera details first.', true);
+                return;
+            }
+            setStatus(`RTSP ready: ${preview.maskedUrl}`);
+        });
+
+        refreshPreview();
+    </script>
+</body>
+
+</html>

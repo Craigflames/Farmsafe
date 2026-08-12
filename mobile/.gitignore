@@ -1,0 +1,10 @@
+node_modules/
+.gradle/
+build/
+.idea/
+.env
+*.log
+.DS_Store
+android/app/release/
+ios/Pods/
+ios/Podfile.lock

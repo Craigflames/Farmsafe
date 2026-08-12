@@ -1,0 +1,5 @@
+Gateway,15,Flat Rate (Fixed Fee: $15)
+Pavilion Shopping Centre,10,Hourly Rate ($10/hour)
+La Lucia Mall,12,60,Hourly with Cap (R12/hour, max R60/day)
+Pavillion Shopping Centre,10,Hourly Rate,Hourly Rate (R10/hour)
+Gateway Shopping Centre,15,Flat Rate,Flat Rate (Fixed Fee: R15)

@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmSafe App Preview</title>
+    <style>
+        :root {
+            --bg: #e5efe8;
+            --card: #ffffff;
+            --ink: #0f341c;
+            --muted: #4c6754;
+            --primary: #1f6b32;
+            --primary-soft: #d5e6db;
+            --field: #f2f8f4;
+            --field-border: #b8d0bf;
+            --footer: #0b2613;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(circle at 20% 10%, #f4faf6 0, #dde8e1 50%, #d4e2da 100%);
+            min-height: 100vh;
+            padding: 32px 20px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            text-align: center;
+            font-size: 30px;
+            letter-spacing: -0.03em;
+        }
+
+        .sub {
+            text-align: center;
+            margin: 0 0 28px;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .phone {
+            background: var(--bg);
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: 0 20px 48px rgba(11, 38, 19, 0.18);
+            border: 1px solid #c8d9cf;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .header b {
+            font-size: 18px;
+            color: var(--ink);
+        }
+
+        .logout {
+            color: #c0392b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .tabs {
+            background: #d5e6db;
+            border-radius: 12px;
+            padding: 4px;
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .plan-stack {
+            display: grid;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .plan-card {
+            background: #f2f8f4;
+            border: 1px solid #b8d0bf;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .plan-card.active {
+            background: #1f6b32;
+            border-color: #1f6b32;
+        }
+
+        .plan-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: #10341c;
+            margin-bottom: 4px;
+        }
+
+        .plan-price {
+            font-size: 13px;
+            font-weight: 800;
+            color: #1f6b32;
+            margin-bottom: 4px;
+        }
+
+        .plan-copy {
+            color: #4c6754;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .plan-card.active .plan-name,
+        .plan-card.active .plan-price,
+        .plan-card.active .plan-copy {
+            color: #fff;
+        }
+
+        .pay-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-bottom: 10px;
+        }
+
+        .pay-badge.success {
+            background: #1f6b32;
+        }
+
+        .pay-badge.cancel {
+            background: #b42318;
+        }
+
+        .pay-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #0f341c;
+        }
+
+        .pay-copy {
+            color: #4c6754;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .steps-box {
+            background: #f2f8f4;
+            border: 1px solid #d5e6db;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .steps-box b {
+            display: block;
+            margin-bottom: 8px;
+            color: #0f341c;
+            font-size: 13px;
+        }
+
+        .steps-box ol {
+            margin: 0;
+            padding-left: 18px;
+            color: #4c6754;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .input {
+            background: var(--field);
+            border: 1px solid var(--field-border);
+            border-radius: 10px;
+            padding: 10px;
+            color: #355141;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .btn {
+            border: 0;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .btn.secondary {
+            background: var(--primary-soft);
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .line {
+            color: #526f5c;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .stream {
+            border-radius: 12px;
+            background: #111;
+            height: 150px;
+            display: grid;
+            place-items: center;
+            color: #8fd0a4;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .footer {
+            margin-top: auto;
+            background: var(--footer);
+            color: #cde5d4;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .footer img {
+            width: 130px;
+            height: 42px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .contacts {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .tabbar {
+            margin-top: 10px;
+            background: #e8f2eb;
+            border: 1px solid #bfd5c5;
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tabbar span:first-child {
+            color: var(--primary);
+        }
+
+        .tabbar span:last-child {
+            color: #5f7666;
+        }
+
+        .limit-wrap {
+            margin-top: 10px;
+        }
+
+        .limit-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #244d31;
+            margin-bottom: 6px;
+        }
+
+        .limit-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid #b8d0bf;
+            background: #f2f8f4;
+            color: #245234;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chip.active {
+            background: #1f6b32;
+            border-color: #1f6b32;
+            color: #fff;
+        }
+
+        .streams-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .stop-all {
+            color: #b42318;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .stream-grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .stream-grid.cols-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .stream-grid.cols-4 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .stream-tile {
+            background: #f2f8f4;
+            border: 1px solid #cadecf;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .stream-tile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 8px;
+            background: #e5efe8;
+        }
+
+        .stream-tile-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f341c;
+        }
+
+        .stream-stop {
+            font-size: 10px;
+            font-weight: 700;
+            color: #b42318;
+            cursor: pointer;
+        }
+
+        .stream-screen {
+            background: #111;
+            aspect-ratio: 16/9;
+            display: grid;
+            place-items: center;
+            color: #8fd0a4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        /* ── DMSS-style CCTV phone ── */
+        .phone.dmss {
+            background: #1a1a1e;
+            border-color: #333;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .dmss-bar {
+            background: #111;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .dmss-back {
+            color: #aaa;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .dmss-title {
+            flex: 1;
+            color: #eee;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .dmss-icons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dmss-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #2a2a2a;
+            color: #ccc;
+            font-size: 11px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid #3a3a3a;
+        }
+
+        .dmss-icon.sel {
+            background: #1f6b32;
+            border-color: #1f6b32;
+            color: #fff;
+        }
+
+        .dmss-viewport {
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dmss-page {
+            display: grid;
+            gap: 2px;
+        }
+
+        .dmss-page.layout-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .dmss-page.layout-4 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .dmss-tile {
+            position: relative;
+            background: #0d0d0d;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dmss-tile.offline {
+            background: repeating-linear-gradient(45deg,
+                    #1a1a1a,
+                    #1a1a1a 4px,
+                    #141414 4px,
+                    #141414 8px);
+        }
+
+        .dmss-scanline {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent 3px,
+                    rgba(0, 0, 0, 0.08) 3px,
+                    rgba(0, 0, 0, 0.08) 4px);
+            pointer-events: none;
+        }
+
+        .dmss-tile-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 4px 6px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .dmss-cam-name {
+            color: #ddd;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .dmss-cam-time {
+            color: #aaa;
+            font-size: 8px;
+            font-family: monospace;
+        }
+
+        .dmss-live-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #c0392b;
+            color: #fff;
+            font-size: 8px;
+            font-weight: 800;
+            padding: 2px 5px;
+            border-radius: 4px;
+            letter-spacing: 0.06em;
+        }
+
+        .dmss-offline-icon {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: #444;
+            font-size: 22px;
+        }
+
+        .dmss-cam-top {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dmss-cam-num {
+            background: rgba(0, 0, 0, 0.55);
+            color: #ccc;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        .dmss-dots {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 0;
+        }
+
+        .dmss-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #444;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .dmss-dot.active {
+            background: #1f6b32;
+        }
+
+        .dmss-nav {
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            border-top: 1px solid #222;
+        }
+
+        .dmss-nav-btn {
+            background: #222;
+            color: #bbb;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .dmss-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        .dmss-nav-label {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .dmss-brand-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .dmss-brand-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dmss-brand-chip {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid #333;
+            background: #1e1e1e;
+            color: #aaa;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .dmss-brand-chip.active {
+            background: #1f6b32;
+            border-color: #1f6b32;
+            color: #fff;
+        }
+
+        .dmss-brand-label {
+            color: #777;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            margin-top: 4px;
+        }
+
+        .dmss-mode-toggle {
+            display: flex;
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+
+        .dmss-mode-chip {
+            flex: 1;
+            text-align: center;
+            padding: 7px;
+            border-radius: 8px;
+            color: #777;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .dmss-mode-chip.active {
+            background: #1f6b32;
+            color: #fff;
+        }
+
+        .dmss-pb-warning {
+            background: #2a2000;
+            border: 1px solid #6b5000;
+            border-radius: 8px;
+            padding: 8px;
+            color: #f0c040;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .dmss-url-section {
+            padding: 8px 12px;
+            background: #111;
+            border-top: 1px solid #1e1e1e;
+        }
+
+        .dmss-url-input {
+            flex: 1;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ccc;
+            font-size: 10px;
+            padding: 7px 8px;
+            outline: none;
+        }
+
+        .dmss-add-btn {
+            background: #1f6b32;
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .dmss-footer {
+            background: #0b2613;
+            color: #cde5d4;
+            padding: 10px 14px;
+        }
+
+        .dmss-footer img {
+            width: 110px;
+            height: 36px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .dmss-footer .contacts {
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .dmss-tabbar {
+            background: #e8f2eb;
+            border-top: 1px solid #bfd5c5;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .dmss-tabbar .t-active {
+            color: #1f6b32;
+        }
+
+        .dmss-tabbar .t-inactive {
+            color: #5f7666;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>FarmSafe Mobile Preview</h1>
+    <p class="sub">Dark green theme with login, emergency alert, CCTV stream, subscription, and payment confirmation
+        flow.</p>
+
+    <section class="grid">
+        <article class="phone">
+            <div class="card">
+                <div class="title">FarmSafe</div>
+                <div class="line">Farm Safety Alert System</div>
+                <div class="tabs">
+                    <div class="tab">Login</div>
+                    <div class="tab active">Register</div>
+                </div>
+                <div class="label">Username</div>
+                <div class="input">farmer.tian</div>
+                <div class="label">Password</div>
+                <div class="input">••••••••</div>
+                <div class="label">Phone (WhatsApp)</div>
+                <div class="input">+27 81 446 7703</div>
+                <div class="label">Email</div>
+                <div class="input">tian@fsssa.com</div>
+                <div class="label">Subscription</div>
+                <div class="plan-stack">
+                    <div class="plan-card active">
+                        <div class="plan-name">Monthly</div>
+                        <div class="plan-price">R99 / month</div>
+                        <div class="plan-copy">Flexible month-to-month access for alerts and CCTV viewing.</div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-name">Yearly</div>
+                        <div class="plan-price">R999 / year</div>
+                        <div class="plan-copy">Lower yearly rate for full FarmSafe access.</div>
+                    </div>
+                </div>
+                <button class="btn">Create Subscription</button>
+            </div>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">
+                    Phone: +27 81 446 7703<br />
+                    Email: tian@fsssa.com
+                </div>
+            </div>
+        </article>
+
+        <article class="phone">
+            <div class="header"><b>Send Alert</b><span class="logout">Logout</span></div>
+            <div class="card">
+                <div class="label">Latitude</div>
+                <div class="input">-37.813600</div>
+                <div class="label">Longitude</div>
+                <div class="input">144.963100</div>
+                <button class="btn secondary">Use Current Location</button>
+                <button class="btn">Send Alert</button>
+            </div>
+            <div class="card">
+                <div class="line"><b>Gyroscope Auto Alert</b></div>
+                <div class="line">Movement level: 5.92 rad/s</div>
+                <div class="line">Alert sending in 8s (Cancel available)</div>
+            </div>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703<br />Email: tian@fsssa.com</div>
+            </div>
+            <div class="tabbar">
+                <span style="color:#1f6b32">Alert</span>
+                <span style="color:#5f7666">CCTV</span>
+                <span style="color:#5f7666">Settings</span>
+                <span style="color:#5f7666">Subscription</span>
+            </div>
+        </article>
+
+        <article class="phone dmss">
+            <!-- Top bar -->
+            <div class="dmss-bar">
+                <span class="dmss-back">‹</span>
+                <span class="dmss-title">Live View</span>
+                <div class="dmss-icons">
+                    <div class="dmss-icon sel" id="lay-1" onclick="dmssSetLayout(1)" title="1-up">
+                        <svg width="13" height="13" viewBox="0 0 12 12">
+                            <rect x="1" y="1" width="10" height="10" rx="1" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div class="dmss-icon" id="lay-4" onclick="dmssSetLayout(4)" title="2×2">
+                        <svg width="13" height="13" viewBox="0 0 12 12">
+                            <rect x="1" y="1" width="4" height="4" rx="0.5" fill="currentColor" />
+                            <rect x="7" y="1" width="4" height="4" rx="0.5" fill="currentColor" />
+                            <rect x="1" y="7" width="4" height="4" rx="0.5" fill="currentColor" />
+                            <rect x="7" y="7" width="4" height="4" rx="0.5" fill="currentColor" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera grid viewport -->
+            <div class="dmss-viewport" id="dmss-viewport"></div>
+
+            <!-- Page dots -->
+            <div class="dmss-dots" id="dmss-dots"></div>
+
+            <!-- Page navigation -->
+            <div class="dmss-nav">
+                <button class="dmss-nav-btn" id="dmss-prev" onclick="dmssPage(-1)">◀ Prev</button>
+                <span class="dmss-nav-label" id="dmss-page-lbl">Page 1 / 2</span>
+                <button class="dmss-nav-btn" id="dmss-next" onclick="dmssPage(1)">Next ▶</button>
+            </div>
+
+            <!-- Brand + URL bar -->
+            <div class="dmss-url-section">
+                <!-- Mode toggle -->
+                <div class="dmss-mode-toggle">
+                    <div class="dmss-mode-chip active" id="mode-live" onclick="dmssSetMode('live')">⏵ Live</div>
+                    <div class="dmss-mode-chip" id="mode-playback" onclick="dmssSetMode('playback')">⏴ Playback</div>
+                </div>
+
+                <div class="dmss-brand-label">Camera Brand</div>
+                <div class="dmss-brand-row" id="dmss-brands"></div>
+
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <input class="dmss-url-input" id="dmss-url" type="text"
+                        value="rtsp://admin:pass@192.168.1.x:554/Streaming/Channels/102" />
+                    <button class="dmss-add-btn" onclick="dmssAddCam()">+ Add</button>
+                </div>
+
+                <!-- Playback controls (hidden in live mode) -->
+                <div id="dmss-playback-panel" style="display:none;margin-top:8px">
+                    <div id="dmss-playback-warning" style="display:none" class="dmss-pb-warning"></div>
+                    <div style="display:flex;gap:8px;margin-bottom:8px">
+                        <div style="flex:1">
+                            <div class="dmss-brand-label">Date</div>
+                            <input class="dmss-url-input" id="dmss-pb-date" type="text" placeholder="YYYY-MM-DD"
+                                style="width:100%" />
+                        </div>
+                        <div style="flex:1">
+                            <div class="dmss-brand-label">Start Time</div>
+                            <input class="dmss-url-input" id="dmss-pb-time" type="text" placeholder="HH:MM"
+                                style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="dmss-brand-label">Duration</div>
+                    <div style="display:flex;gap:6px">
+                        <div class="dmss-brand-chip" id="dur-30" onclick="dmssSetDuration(30)">30m</div>
+                        <div class="dmss-brand-chip active" id="dur-60" onclick="dmssSetDuration(60)">1h</div>
+                        <div class="dmss-brand-chip" id="dur-120" onclick="dmssSetDuration(120)">2h</div>
+                        <div class="dmss-brand-chip" id="dur-240" onclick="dmssSetDuration(240)">4h</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="dmss-footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703 &nbsp;|&nbsp; Email: tian@fsssa.com</div>
+            </div>
+            <div class="dmss-tabbar">
+                <span class="t-inactive">Alert</span>
+                <span class="t-active">CCTV</span>
+                <span class="t-inactive">Settings</span>
+                <span class="t-inactive">Subscription</span>
+            </div>
+        </article>
+
+        <article class="phone">
+            <div class="header"><b>Emergency Settings</b><span class="logout">Logout</span></div>
+            <div class="card">
+                <div class="title" style="font-size:16px;margin-bottom:6px">Emergency Contacts</div>
+                <div class="line">Add one WhatsApp number per line.</div>
+                <div class="line">Plan allows up to 3 emergency contacts.</div>
+                <div class="label">Contact Numbers</div>
+                <div class="input" style="min-height:60px;white-space:pre-wrap">+27814467703
+                    +27821234567
+                    +27831234567</div>
+            </div>
+            <div class="card">
+                <div class="title" style="font-size:16px;margin-bottom:6px">Camera Snapshots</div>
+                <div class="line">Snapshot URLs attached to WhatsApp alerts at alert time.</div>
+                <div class="line">Plan allows up to 2 snapshot URLs.</div>
+                <div class="label">Snapshot URLs</div>
+                <div class="input" style="min-height:44px;white-space:pre-wrap;font-size:11px">
+                    https://cam.farm.example/latest1.jpg
+                    https://cam.farm.example/latest2.jpg</div>
+                <div class="line" style="font-size:11px;margin-top:4px">Use public http/https image endpoints only. RTSP
+                    links cannot be attached to WhatsApp.</div>
+            </div>
+            <button class="btn">Save Emergency Settings</button>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703<br />Email: tian@fsssa.com</div>
+            </div>
+            <div class="tabbar">
+                <span style="color:#5f7666">Alert</span>
+                <span style="color:#5f7666">CCTV</span>
+                <span style="color:#1f6b32">Settings</span>
+                <span style="color:#5f7666">Subscription</span>
+            </div>
+        </article>
+
+        <article class="phone">
+            <div class="header"><b>Manage Subscription</b><span class="logout">Logout</span></div>
+            <div class="card">
+                <div class="label">Current Access</div>
+                <div
+                    style="display:inline-block;background:#1f6b32;color:#fff;font-size:11px;font-weight:800;padding:5px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:.04em">
+                    ACTIVE</div>
+                <div class="line">Plan: PREMIUM MONTHLY</div>
+                <div class="line">Renews: 06/06/2026</div>
+            </div>
+            <div class="card">
+                <div class="label" style="margin-bottom:6px">Choose Plan</div>
+                <div class="plan-stack">
+                    <div class="plan-card">
+                        <div class="plan-name">Monthly</div>
+                        <div class="plan-price">R99 / month</div>
+                        <div class="plan-copy">Flexible month-to-month access.</div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-name">Yearly</div>
+                        <div class="plan-price">R999 / year</div>
+                        <div class="plan-copy">Best value for continuous monitoring.</div>
+                    </div>
+                    <div class="plan-card active">
+                        <div class="plan-name">Premium Monthly</div>
+                        <div class="plan-price">R199 / month</div>
+                        <div class="plan-copy">Up to 5 emergency contacts + camera snapshot attachments.</div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-name">Premium Yearly</div>
+                        <div class="plan-price">R1999 / year</div>
+                        <div class="plan-copy">Annual premium access for large contact groups.</div>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top:10px">Pay With PayFast</button>
+                <button class="btn secondary" style="margin-top:6px">Refresh Status</button>
+            </div>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703<br />Email: tian@fsssa.com</div>
+            </div>
+            <div class="tabbar">
+                <span style="color:#5f7666">Alert</span>
+                <span style="color:#5f7666">CCTV</span>
+                <span style="color:#5f7666">Settings</span>
+                <span style="color:#1f6b32">Subscription</span>
+            </div>
+        </article>
+
+        <article class="phone">
+            <div class="card">
+                <div class="pay-badge success">PAYMENT SUCCESS</div>
+                <div class="pay-title">Payment Received</div>
+                <div class="pay-copy">
+                    Your FarmSafe payment was accepted. If the payment notification reached the server,
+                    your subscription will reactivate after you refresh status in the app.
+                </div>
+                <div class="steps-box">
+                    <b>What to do next</b>
+                    <ol>
+                        <li>Return to the FarmSafe app.</li>
+                        <li>Open the Subscription tab.</li>
+                        <li>Tap Refresh Status.</li>
+                    </ol>
+                </div>
+                <button class="btn">Back To FarmSafe API</button>
+            </div>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703<br />Email: tian@fsssa.com</div>
+            </div>
+        </article>
+
+        <article class="phone">
+            <div class="card">
+                <div class="pay-badge cancel">PAYMENT CANCELLED</div>
+                <div class="pay-title">Payment Cancelled</div>
+                <div class="pay-copy">
+                    The payment was canceled before completion. Your subscription status has not changed.
+                    You can start checkout again from the Subscription tab anytime.
+                </div>
+                <div class="steps-box">
+                    <b>What to do next</b>
+                    <ol>
+                        <li>Return to the FarmSafe app.</li>
+                        <li>Open the Subscription tab.</li>
+                        <li>Tap Pay With PayFast again.</li>
+                    </ol>
+                </div>
+                <button class="btn secondary">Try Payment Again</button>
+            </div>
+            <div class="footer">
+                <img src="../mobile/src/assets/logo.png" alt="FarmSafe Logo" />
+                <div class="contacts">Phone: +27 81 446 7703<br />Email: tian@fsssa.com</div>
+            </div>
+        </article>
+    </section>
+
+    <script>
+        // ── DMSS-style multi-page camera viewer ──
+        const CAMERA_BRANDS = [
+            { label: 'Custom', template: '', placeholder: 'rtsp://user:pass@ip:554/stream' },
+            { label: 'Hikvision', template: 'rtsp://admin:password@192.168.1.x:554/Streaming/Channels/102', placeholder: 'rtsp://admin:pass@ip:554/Streaming/Channels/102' },
+            { label: 'Dahua', template: 'rtsp://admin:password@192.168.1.x:554/cam/realmonitor?channel=1&subtype=1', placeholder: 'rtsp://admin:pass@ip:554/cam/realmonitor?channel=1&subtype=1' },
+            { label: 'Reolink', template: 'rtsp://admin:password@192.168.1.x:554/h264Preview_01_sub', placeholder: 'rtsp://admin:pass@ip:554/h264Preview_01_sub' },
+            { label: 'Amcrest', template: 'rtsp://admin:password@192.168.1.x:554/cam/realmonitor?channel=1&subtype=1', placeholder: 'rtsp://admin:pass@ip:554/cam/realmonitor?channel=1&subtype=1' },
+            { label: 'Axis', template: 'rtsp://root:password@192.168.1.x:554/axis-media/media.amp', placeholder: 'rtsp://root:pass@ip:554/axis-media/media.amp' },
+            { label: 'Uniview', template: 'rtsp://admin:password@192.168.1.x:554/media/video2', placeholder: 'rtsp://admin:pass@ip:554/media/video2' },
+            { label: 'Hanwha', template: 'rtsp://admin:password@192.168.1.x:554/profile2/media.smp', placeholder: 'rtsp://admin:pass@ip:554/profile2/media.smp' },
+            { label: 'TP-Link Tapo', template: 'rtsp://username:password@192.168.1.x:554/stream2', placeholder: 'rtsp://username:password@ip:554/stream2' },
+            { label: 'TP-Link Vigi', template: 'rtsp://admin:password@192.168.1.x:554/stream2', placeholder: 'rtsp://admin:password@ip:554/stream2' },
+        ];
+        let dmssSelectedBrand = 1; // Hikvision default
+
+        function dmssSelectBrand(idx) {
+            dmssSelectedBrand = idx;
+            const brand = CAMERA_BRANDS[idx];
+            const urlInput = document.getElementById('dmss-url');
+            if (brand.template) urlInput.value = brand.template;
+            else urlInput.value = '';
+            urlInput.placeholder = brand.placeholder;
+            document.querySelectorAll('.dmss-brand-chip').forEach((c, i) => {
+                c.classList.toggle('active', i === idx);
+            });
+        }
+
+        function dmssInitBrands() {
+            const row = document.getElementById('dmss-brands');
+            row.innerHTML = CAMERA_BRANDS.map((b, i) =>
+                `<div class="dmss-brand-chip${i === dmssSelectedBrand ? ' active' : ''}" onclick="dmssSelectBrand(${i})">${b.label}</div>`
+            ).join('');
+        }
+
+        // ── Playback ──
+        const PLAYBACK_SUPPORTED_HTML = new Set(['Hikvision', 'Dahua', 'Amcrest', 'Axis', 'Uniview', 'Hanwha', 'TP-Link Vigi']);
+        let dmssViewMode = 'live';
+        let dmssPlaybackDuration = 60;
+
+        function dmssSetMode(mode) {
+            dmssViewMode = mode;
+            document.getElementById('mode-live').classList.toggle('active', mode === 'live');
+            document.getElementById('mode-playback').classList.toggle('active', mode === 'playback');
+            document.getElementById('dmss-playback-panel').style.display = mode === 'playback' ? 'block' : 'none';
+            if (mode === 'playback') dmssCheckPlaybackSupport();
+        }
+
+        function dmssCheckPlaybackSupport() {
+            const brand = CAMERA_BRANDS[dmssSelectedBrand];
+            const warn = document.getElementById('dmss-playback-warning');
+            if (!PLAYBACK_SUPPORTED_HTML.has(brand.label)) {
+                warn.textContent = `⚠ ${brand.label} does not support RTSP playback. Use the manufacturer's app instead.`;
+                warn.style.display = 'block';
+            } else {
+                warn.style.display = 'none';
+            }
+        }
+
+        function dmssSetDuration(d) {
+            dmssPlaybackDuration = d;
+            [30, 60, 120, 240].forEach(x => {
+                document.getElementById('dur-' + x).classList.toggle('active', x === d);
+            });
+        }
+
+        function dmssBuildPlaybackUrl(brandLabel, liveUrl, date, time, durationMins) {
+            if (!date || !time) return null;
+            const [year, month, day] = date.split('-');
+            const [hour, min] = time.split(':');
+            if (!year || !hour) return null;
+            const pad = n => String(n).padStart(2, '0');
+            const startMs = new Date(`${date}T${time}:00`).getTime();
+            const endDt = new Date(startMs + durationMins * 60000);
+            const hikStart = `${year}${month}${day}T${hour}${min}00Z`;
+            const hikEnd = `${endDt.getFullYear()}${pad(endDt.getMonth() + 1)}${pad(endDt.getDate())}T${pad(endDt.getHours())}${pad(endDt.getMinutes())}00Z`;
+            const dStart = `${year}-${month}-${day}%20${hour}:${min}:00`;
+            const dEnd = `${endDt.getFullYear()}-${pad(endDt.getMonth() + 1)}-${pad(endDt.getDate())}%20${pad(endDt.getHours())}:${pad(endDt.getMinutes())}:00`;
+            switch (brandLabel) {
+                case 'Hikvision': return liveUrl.replace('/Channels/', '/tracks/') + `?starttime=${hikStart}&endtime=${hikEnd}`;
+                case 'Dahua':
+                case 'Amcrest': return liveUrl.replace('realmonitor', 'playback').replace('subtype=1', 'subtype=0') + `&starttime=${dStart}&endtime=${dEnd}`;
+                case 'Axis': return liveUrl + `?starttime=${hikStart}&endtime=${hikEnd}`;
+                case 'Uniview': return liveUrl.replace('video2', 'video1') + `?starttime=${hikStart}&endtime=${hikEnd}`;
+                case 'Hanwha': return liveUrl + `?starttime=${hikStart}&endtime=${hikEnd}`;
+                case 'TP-Link Vigi': return liveUrl.replace('stream2', 'stream1') + `?starttime=${hikStart}&endtime=${hikEnd}`;
+                default: return null;
+            }
+        }
+
+        // Override dmssSelectBrand to also update playback warning
+        const _origSelectBrand = dmssSelectBrand;
+        dmssSelectBrand = function (idx) {
+            _origSelectBrand(idx);
+            if (dmssViewMode === 'playback') dmssCheckPlaybackSupport();
+        };
+        const COLORS = ['#1a3a1e', '#0e2a14', '#122a18', '#0d241a', '#162d1a', '#1c3822'];
+        let dmssCameras = [
+            { name: 'Front Gate', url: 'rtsp://admin:pass@192.168.1.10:554/live', live: true },
+            { name: 'Barn East', url: 'rtsp://admin:pass@192.168.1.11:554/live', live: true },
+            { name: 'Paddock North', url: 'rtsp://admin:pass@192.168.1.12:554/live', live: true },
+            { name: 'Silo West', url: 'rtsp://user:pass@192.168.1.13:554/stream', live: false },
+            { name: 'Driveway', url: 'rtsp://admin:pass@192.168.1.14:554/main', live: true },
+            { name: 'Machinery Shed', url: 'rtsp://admin:pass@192.168.1.15:554/main', live: true },
+            { name: 'Water Tank', url: 'rtsp://user:pass@192.168.1.16:554/ch1', live: false },
+            { name: 'Homestead', url: 'rtsp://admin:pass@192.168.1.17:554/ch0', live: true },
+        ];
+        let dmssLayout = 1;   // cameras per page
+        let dmssCurrentPage = 0; // current page index
+
+        function dmssSetLayout(n) {
+            dmssLayout = n;
+            dmssCurrentPage = 0;
+            ['1', '4'].forEach(k => document.getElementById('lay-' + k).classList.remove('sel'));
+            document.getElementById('lay-' + n).classList.add('sel');
+            dmssRender();
+        }
+
+        function dmssPage(delta) {
+            const pages = Math.ceil(dmssCameras.length / dmssLayout);
+            dmssCurrentPage = Math.max(0, Math.min(pages - 1, dmssCurrentPage + delta));
+            dmssRender();
+        }
+
+        function dmssAddCam() {
+            let url = document.getElementById('dmss-url').value.trim();
+            if (!url.startsWith('rtsp://')) { alert('URL must start with rtsp://'); return; }
+
+            if (dmssViewMode === 'playback') {
+                const brand = CAMERA_BRANDS[dmssSelectedBrand];
+                if (!PLAYBACK_SUPPORTED_HTML.has(brand.label)) {
+                    alert(`${brand.label} does not support RTSP playback. Use the manufacturer's app instead.`);
+                    return;
+                }
+                const date = document.getElementById('dmss-pb-date').value.trim();
+                const time = document.getElementById('dmss-pb-time').value.trim();
+                const pbUrl = dmssBuildPlaybackUrl(brand.label, url, date, time, dmssPlaybackDuration);
+                if (!pbUrl) { alert('Enter a valid Date (YYYY-MM-DD) and Start Time (HH:MM) for playback.'); return; }
+                url = pbUrl;
+            }
+
+            const name = (dmssViewMode === 'playback' ? '⏴ ' : '') + 'Camera ' + (dmssCameras.length + 1);
+            dmssCameras.push({ name, url, live: dmssViewMode === 'live' });
+            dmssCurrentPage = Math.ceil(dmssCameras.length / dmssLayout) - 1;
+            dmssRender();
+        }
+
+        function dmssRemove(idx) {
+            dmssCameras.splice(idx, 1);
+            const pages = Math.ceil(dmssCameras.length / dmssLayout) || 1;
+            if (dmssCurrentPage >= pages) dmssCurrentPage = pages - 1;
+            dmssRender();
+        }
+
+        function dmssRender() {
+            const vp = document.getElementById('dmss-viewport');
+            const dots = document.getElementById('dmss-dots');
+            const lbl = document.getElementById('dmss-page-lbl');
+            const prev = document.getElementById('dmss-prev');
+            const next = document.getElementById('dmss-next');
+            const now = new Date();
+            const ts = now.toTimeString().slice(0, 8);
+
+            const pages = Math.ceil(dmssCameras.length / dmssLayout) || 1;
+            const slice = dmssCameras.slice(dmssCurrentPage * dmssLayout, dmssCurrentPage * dmssLayout + dmssLayout);
+
+            // Render tiles
+            const tilesHtml = slice.map((cam, i) => {
+                const globalIdx = dmssCurrentPage * dmssLayout + i;
+                const bg = COLORS[globalIdx % COLORS.length];
+                if (!cam.live) {
+                    return `<div class="dmss-tile offline">
+                        <div class="dmss-cam-top"><span class="dmss-cam-num">${globalIdx + 1}</span></div>
+                        <div class="dmss-offline-icon">&#128247;</div>
+                        <div class="dmss-tile-label">
+                            <span class="dmss-cam-name">${cam.name}</span>
+                            <span class="dmss-cam-time" style="color:#c0392b;font-weight:800">OFFLINE</span>
+                        </div>
+                    </div>`;
+                }
+                return `<div class="dmss-tile" style="background:${bg}">
+                    <div class="dmss-scanline"></div>
+                    <div class="dmss-cam-top"><span class="dmss-cam-num">${globalIdx + 1}</span></div>
+                    <div class="dmss-live-badge">&#9679; LIVE</div>
+                    <div class="dmss-tile-label">
+                        <span class="dmss-cam-name">${cam.name}</span>
+                        <span class="dmss-cam-time">${ts}</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            vp.innerHTML = `<div class="dmss-page layout-${dmssLayout}">${tilesHtml}</div>`;
+
+            // Dots
+            dots.innerHTML = Array.from({ length: pages }, (_, i) =>
+                `<div class="dmss-dot${i === dmssCurrentPage ? ' active' : ''}" onclick="dmssPage(${i - dmssCurrentPage})"></div>`
+            ).join('');
+
+            lbl.textContent = `Page ${dmssCurrentPage + 1} / ${pages}`;
+            prev.disabled = dmssCurrentPage === 0;
+            next.disabled = dmssCurrentPage >= pages - 1;
+        }
+
+        // Tick clock on live tiles every second
+        setInterval(() => { if (dmssCameras.length) dmssRender(); }, 1000);
+
+        // Init
+        dmssInitBrands();
+        dmssRender();
+    </script>
+</body>
+
+</html>

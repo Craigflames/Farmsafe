@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Flask-CORS
+bcrypt
+PyJWT
+python-dotenv
+requests
+waitress
+psycopg2-binary
+# Note: cloudflared is installed via Homebrew (not pip) for stable HTTPS tunneling during mobile testing.

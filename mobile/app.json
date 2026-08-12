@@ -1,0 +1,15 @@
+{
+    "name": "FarmSafe",
+    "displayName": "FarmSafe",
+    "expo": {
+        "name": "FarmSafe",
+        "slug": "farmsafe-mobile",
+        "version": "1.0.0",
+        "extra": {
+            "apiUrlEnv": "Set EXPO_PUBLIC_API_URL in your shell before starting Metro"
+        },
+        "assetBundlePatterns": [
+            "**/*"
+        ]
+    }
+}
